@@ -1,0 +1,25 @@
+# Runs the site checks in test/ on every push and pull request.
+#
+# Test only: this workflow never deploys. Deployment is handled outside the
+# repo by the static host, which publishes public/ as-is.
+#
+# No install step: the tests use only Node's built-in modules.
+
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: node --test

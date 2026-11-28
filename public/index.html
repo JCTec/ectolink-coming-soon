@@ -1,23 +1,4 @@
 <!doctype html>
-<!--
-  ===========================================================================
-  404.html — the same holding page, served for any path that is not "/".
-  ===========================================================================
-  GitHub Pages serves this file for every URL it cannot find. While the site is
-  paused that is every deep link the full site used to answer: /tree/*.html, and
-  anything else anyone bookmarked or shared. Without this they would get
-  GitHub's stock 404, which is unbranded and says nothing about the pause.
-
-  It is a byte-for-byte copy of index.html apart from this comment. If the
-  holding page changes, re-copy it:  cp index.html 404.html
-
-  The HTTP status really is 404, and that is intentional. Those pages are
-  genuinely not being served right now — that is the point of the pause — so
-  search engines dropping them from the index is the desired outcome. Only the
-  homepage stays indexable, holding the domain's presence until the full site
-  returns and its sitemap brings the rest back.
-  ===========================================================================
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -28,24 +9,16 @@
     ectolink — holding page
     ===========================================================================
     WHY THIS FILE EXISTS
-    The full site (repo: ectolink-web, deployed to ectolink.org) has been paused
-    at the author's request while the research it presents goes through journal
-    peer review. Nothing has been deleted: the complete site still lives in its
-    repository, which was simply made private — which, on GitHub's free plan, is
-    by itself enough to stop its GitHub Pages deployment.
+    The full site (repo: ectolink-web) has been paused at the author's request
+    while the research it presents goes through journal peer review. Nothing has
+    been deleted: the complete site still lives in its repository, unpublished.
 
-    This single page is deployed to GitHub Pages from the ectolink-coming-soon
-    repo, and ectolink.org is bound to it directly as a custom domain — see the
-    CNAME file beside this one. Visitors stay on ectolink.org and get a 200; there
-    is no redirect and no github.io address in the URL bar.
+    This page holds ectolink.org in the meantime. Visitors stay on ectolink.org
+    and get a 200 — no redirect, no other address in the URL bar.
 
-    (It was a Cloudflare 302 to jctec.github.io/ectolink-coming-soon for the first
-    few hours of the pause. That worked, but it advertised an unbranded address
-    for a page whose whole job is to look like the product. The redirect rule has
-    since been removed.)
-
-    See README.md for the dated RELAUNCH CHECKLIST that undoes all of this once
-    the paper is published.
+    Everything in this public/ folder is plain static files, served exactly as
+    they are: no build step and no server code, so any static host can serve
+    the folder as-is. See README.md for how it deploys and for the relaunch.
 
     DESIGN CONSTRAINTS
     - Self-contained: every style lives in the <style> block below. The only
@@ -67,12 +40,10 @@
 
   <!--
     ===== Why there is NO `noindex` here =====================================
-    There was one, back when this page was reached by a 302 from ectolink.org and
-    therefore lived at a second address (jctec.github.io/ectolink-coming-soon).
-    A placeholder at its own URL should not accumulate search presence competing
-    with the domain it stands in for, so `noindex` was correct then.
+    A placeholder living at an address of its own should carry `noindex`, so it
+    does not build search presence competing with the domain it stands in for.
 
-    Since this page IS ectolink.org, that reasoning inverts. A `noindex` would now
+    This page IS ectolink.org, so that reasoning inverts. A `noindex` here would
     apply to the domain itself and Google would drop ectolink.org from its index
     entirely — meaning the site returns after publication with its search presence
     rebuilt from nothing. Google's own guidance for a pause measured in months is
@@ -83,11 +54,12 @@
   -->
 
   <!--
-    The canonical names the one true address for this content. The page is also
-    reachable at jctec.github.io/ectolink-coming-soon; this tells search engines
-    that copy is a duplicate of the domain and not a page in its own right, so
-    the two never compete.
+    The canonical names the one true address for this content. The page may also
+    be reachable at the host's own default address; this tells search engines
+    any such copy is a duplicate of the domain and not a page in its own right,
+    so the two never compete.
   -->
+  <link rel="canonical" href="https://ectolink.org/">
 
   <!--
     ===== Open Graph / preview cards ========================================
@@ -290,26 +262,9 @@
       The site returns, in full, once that work is published.
     </p>
 
-    <!--
-      ===== Dedication ======================================================
-      Wording taken verbatim from the full site's dedication section — it is not
-      rewritten here and should not be rewritten later.
-
-      One thing IS removed: the "Read the full thesis here →" link that follows
-      this paragraph on the live site. That is the single deliberate departure
-      from verbatim, and it is the whole point of the pause — this page must not
-      route anyone to the findings while they are under review. The words are
-      untouched; only the outbound link is gone.
-    -->
-    <p class="dedication">
-      ectolink.org is built on the research of
-      <strong>María de la Paz Mañé Duarte</strong>, whose thesis at the
-      University of British Columbia,
-      <em>A roadmap to predicting associations between ectomycorrhizal fungi
-      and host plants</em>, charts a path for predicting which ectomycorrhizal
-      fungi partner with which host plants. This site exists to make that work
-      easier to find, read, and build on.
-    </p>
+    <!-- The dedication paragraph that closes the full site is intentionally
+         absent here: while the research is under review, this page names
+         nothing about it. It returns with the relaunch. -->
 
   </main>
 </body>
