@@ -1,0 +1,13 @@
+// Cloudflare Worker serving public/ as static assets, with no Worker script.
+// Deployed by Workers Builds: build command `node build.mjs`, deploy command
+// `npx wrangler deploy`. `name` must match the Worker in the dashboard.
+{
+  "name": "ectolink-coming-soon",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    // Unknown paths get public/404.html with a real 404 status. Without this,
+    // they would get an empty, unbranded 404.
+    "not_found_handling": "404-page"
+  }
+}

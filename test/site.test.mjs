@@ -136,6 +136,21 @@ test("public/: holds only servable site files", () => {
   }
 });
 
+test("wrangler.jsonc: serves public/ as static assets with the branded 404", () => {
+  // JSONC: drop whole-line // comments, then it is plain JSON.
+  const source = fs
+    .readFileSync(path.join(REPO, "wrangler.jsonc"), "utf8")
+    .split("\n")
+    .filter((line) => !line.trim().startsWith("//"))
+    .join("\n");
+  const config = JSON.parse(source);
+
+  assert.equal(config.name, "ectolink-coming-soon", "must match the Worker in the dashboard");
+  assert.equal(config.assets?.directory, "./public");
+  assert.equal(config.assets?.not_found_handling, "404-page");
+  assert.equal(config.main, undefined, "static assets only: no Worker script");
+});
+
 test("repo: no npm, and no leftovers from earlier hosting setups", () => {
   for (const name of ["package.json", "package-lock.json", "node_modules"]) {
     assert.ok(!fs.existsSync(path.join(REPO, name)), `${name} should not exist`);
@@ -144,7 +159,7 @@ test("repo: no npm, and no leftovers from earlier hosting setups", () => {
   const self = path.relative(REPO, fileURLToPath(import.meta.url)).split(path.sep).join("/");
   const banned = /heroku|github\.io|github pages|jekyll|slugignore|procfile|python/i;
 
-  for (const rel of walk(REPO, new Set([".git", ".DS_Store"]))) {
+  for (const rel of walk(REPO, new Set([".git", ".DS_Store", ".wrangler"]))) {
     if (rel === self || /\.(png|ico)$/.test(rel)) continue;
     const text = fs.readFileSync(path.join(REPO, rel), "utf8");
     const hit = text.match(banned);

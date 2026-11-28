@@ -17,6 +17,8 @@ public/                    Everything that is served, exactly as it is.
                            Copied from ectolink-web (generated there by
                            scripts/build-icons.js). Do not edit them here.
 test/site.test.mjs         Checks run by `node --test`.
+build.mjs                  The host's build step: runs the checks, nothing to compile.
+wrangler.jsonc             Cloudflare Worker config: serve public/, branded 404.
 .github/workflows/test.yml Runs the checks on every pull request and push to main.
 ```
 
@@ -53,31 +55,37 @@ removed. The tests fail until the two match.
 
 ## Deployment
 
-Deploys are handled outside this repo. The host watches the GitHub repository
-and publishes `public/` on every push to `main`; this repo contains no deploy
-workflow and no host configuration.
+Deploys are handled outside this repo: the host watches the GitHub repository
+and publishes `public/` on every push to `main`. This repo has no deploy
+workflow.
 
-It is currently a Cloudflare Pages project connected to this repository. Its
-settings live in the Cloudflare dashboard and are listed here only for
-reference:
+It is currently the Cloudflare Worker **`ectolink-coming-soon`**, deployed by
+Workers Builds (Cloudflare's Git integration) as static assets with no Worker
+script. The dashboard settings, listed here for reference:
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
-| Framework preset | None |
-| Build command | *(empty)* |
-| Build output directory | `public` |
+| Build command | `node build.mjs` |
+| Deploy command | `npx wrangler deploy` |
 | Custom domains | `ectolink.org`, `www.ectolink.org` |
+
+- **`build.mjs`** runs the test suite. If any check fails, the build fails and
+  nothing is deployed; the previous version stays live.
+- **`wrangler.jsonc`** points wrangler at `public/` and sets
+  `not_found_handling: "404-page"`, which makes unknown paths return
+  `public/404.html` with a 404 status. That setting can only go in the config
+  file, so the file is needed. Its `name` must match the Worker in the
+  dashboard.
+- There is no `package.json`: `npx` downloads wrangler on Cloudflare's build
+  machine, and nothing else needs installing.
 
 `www.ectolink.org` 301s to the apex through a Cloudflare Redirect Rule on the
 zone, so only one address is ever indexed.
 
-Any other static host works the same way: point it at `public/`, no build
-command.
-
-**Tests do not gate deploys.** The host deploys `main` whether or not the test
-workflow passed. To make failing tests block a release, protect `main` so
-changes land through pull requests that require the `test` check.
+Moving to another static host means pointing it at `public/`, using
+`node build.mjs` as the build command if it has one, and serving `404.html` for
+unknown paths. `wrangler.jsonc` is then the only file to delete.
 
 ## Search engines
 
@@ -110,4 +118,4 @@ Once the paper is published:
    project and onto the full site's, keeping the www → apex redirect.
 3. Check `https://ectolink.org/` serves the full site and a deep link such as
    `/tree/quercus-garryana.html` returns 200.
-4. Archive this repository and delete its Pages project.
+4. Archive this repository and delete the `ectolink-coming-soon` Worker.
