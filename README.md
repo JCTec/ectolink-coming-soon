@@ -51,7 +51,7 @@ Node 22 or newer, nothing to install. The checks cover:
 
 Edit `public/index.html`, then regenerate `404.html` from it: the same file with
 its own leading comment after the doctype and the canonical `<link>` line
-removed. The tests fail until the two match.
+removed. The tests fail until the two match. 
 
 ## Deployment
 
