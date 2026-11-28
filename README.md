@@ -17,7 +17,7 @@ public/                    Everything that is served, exactly as it is.
                            Copied from ectolink-web (generated there by
                            scripts/build-icons.js). Do not edit them here.
 test/site.test.mjs         Checks run by `node --test`.
-.github/workflows/test.yml Runs the checks on every push and pull request.
+.github/workflows/test.yml Runs the checks on every pull request and push to main.
 ```
 
 Only `public/` is published. Anything outside it — this README, the tests, the
